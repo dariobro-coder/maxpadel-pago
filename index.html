@@ -1,153 +1,90 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaxPadel - Pago por Transferencia</title>
-  <style>
-    :root {
-      --bg: #0b1622;
-      --card: #132437;
-      --accent: #009ee3;
-      --accent-2: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --ok: #22c55e;
-      --border: rgba(255, 255, 255, 0.12);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at top, #152c44 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      background: rgba(56, 189, 248, 0.14);
-      padding: 6px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 { font-size: 26px; margin-bottom: 4px; }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-
-    .alias-box {
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .alias-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #475569;
-      margin-bottom: 4px;
-    }
-
-    .alias-value {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      user-select: all;
-    }
-
-    .holder {
-      font-size: 13px;
-      color: #334155;
-      margin-top: 6px;
-    }
-
-    button, a.btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
-    }
-
-    .btn-copy {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-copy.copied {
-      background: var(--ok);
-      color: #052e16;
-    }
-
-    .btn-mp {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .steps {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .steps li { margin-left: 18px; }
-
-    .foot {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--accent-2);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaxPadel - Pago por Transferencia</title>
+    <style>
+        :root {
+            --bg-slate: #0f172a;
+            --bg-navy: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.92);
+            --card-border: rgba(56, 189, 248, 0.24);
+            --electric-blue: #38bdf8;
+            --mp-blue: #009ee3;
+            --success-green: #22c55e;
+            --success-dark: #16a34a;
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html, body { min-height: 100%; width: 100%; font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(160deg, var(--bg-slate) 0%, var(--bg-navy) 100%); color: var(--text-white); }
+        body { display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
+        .card { width: 100%; max-width: 390px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; padding: 28px 22px 22px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); }
+        .header { text-align: center; margin-bottom: 22px; }
+        .brand-title { font-size: 32px; font-weight: 900; letter-spacing: -0.03em; }
+        .brand-title span { color: var(--electric-blue); }
+        .brand-subtitle { margin-top: 6px; font-size: 14px; color: var(--text-muted); }
+        .alias-box { background: #f8fafc; border: 2px solid var(--electric-blue); border-radius: 16px; padding: 18px 14px; text-align: center; margin-bottom: 18px; }
+        .alias-label { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #0369a1; margin-bottom: 6px; }
+        .alias-value { font-family: monospace; font-size: 27px; font-weight: 900; color: #0f172a; user-select: all; }
+        .holder { margin-top: 8px; font-size: 13.5px; color: #334155; }
+        .btn { width: 100%; border: none; border-radius: 14px; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+        .btn-copy { background: linear-gradient(135deg, var(--electric-blue) 0%, var(--mp-blue) 100%); color: #06131f; font-size: 17px; font-weight: 800; padding: 15px 18px; }
+        .btn-copy.copied { background: linear-gradient(135deg, var(--success-green) 0%, var(--success-dark) 100%); color: #052e16; }
+        .btn-mp { margin-top: 12px; background: rgba(0, 158, 227, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--text-white); font-size: 15.5px; font-weight: 700; padding: 14px 16px; }
+        .hidden { display: none !important; }
+        .steps { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(148, 163, 184, 0.18); list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .step-item { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: #cbd5e1; }
+        .step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38); color: var(--electric-blue); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+        .footer-badge { margin-top: 20px; text-align: center; padding: 9px 12px; border-radius: 999px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.25); color: #86efac; font-size: 12px; font-weight: 700; }
+        .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--success-green); color: #052e16; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 999px; z-index: 100; }
+    </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Sin comisión comercial</span>
-    <h1>MaxPadel</h1>
-    <p class="sub">Pagá tu turno por transferencia directa</p>
-
-    <div class="alias-box">
-      <div class="alias-label">Alias Mercado Pago</div>
-      <div class="alias-value" id="aliasText">Maxpadel.mp</div>
-      <div class="holder">Titular: Darío Broenser</div>
-    </div>
-
-    <button class="btn-copy" id="copyBtn" type="button" onclick="copiarAlias()">
-      Copiar Alias
-    </button>
-
-    <a class="btn btn-mp" href="
+    <main class="card">
+        <header class="header">
+            <h1 class="brand-title">Max<span>Padel</span></h1>
+            <p class="brand-subtitle">Transferencia directa por alias</p>
+        </header>
+        <section class="alias-box">
+            <p class="alias-label">Alias Mercado Pago</p>
+            <div id="aliasText" class="alias-value">Maxpadel.mp</div>
+            <p class="holder">Titular: <strong>Darío Broenser</strong></p>
+        </section>
+        <button id="copyBtn" type="button" class="btn btn-copy" onclick="copiarAlias()">
+            <span id="copyBtnText">Copiar Alias</span>
+        </button>
+        <a href="https://www.mercadopago.com.ar" target="_blank" rel="noopener noreferrer" class="btn btn-mp">Abrir Mercado Pago</a>
+        <ol class="steps">
+            <li class="step-item"><span class="step-num">1</span><span>Tocá Copiar Alias</span></li>
+            <li class="step-item"><span class="step-num">2</span><span>Abrí Mercado Pago o tu banco</span></li>
+            <li class="step-item"><span class="step-num">3</span><span>Elegí Transferir y pegá el alias</span></li>
+        </ol>
+        <footer class="footer-badge">0% de comisión • Transferencia directa</footer>
+    </main>
+    <div id="toast" class="toast hidden">¡Alias copiado!</div>
+    <script>
+        const ALIAS = 'Maxpadel.mp';
+        function copiarAlias() {
+            const done = () => {
+                const btn = document.getElementById('copyBtn');
+                const txt = document.getElementById('copyBtnText');
+                const toast = document.getElementById('toast');
+                btn.classList.add('copied');
+                txt.textContent = '✓ ¡Alias copiado!';
+                toast.classList.remove('hidden');
+                setTimeout(() => { toast.classList.add('hidden'); }, 2500);
+                setTimeout(() => { btn.classList.remove('copied'); txt.textContent = 'Copiar Alias'; }, 3000);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(ALIAS).then(done).catch(done);
+            } else {
+                done();
+            }
+        }
+    </script>
+</body>
+</html>
+```
